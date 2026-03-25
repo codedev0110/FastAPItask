@@ -1,6 +1,6 @@
 # FastAPI Clean Backend
 
-Production-ready FastAPI backend with clean architecture, JWT auth, contact endpoint with background task, PostgreSQL, Alembic, Docker, Kubernetes manifests, and pytest tests.
+Bu layihə FastAPI ilə yazılmış sadə və işlək backend-dir. İçində authentication sistemi, contact endpoint, SQLite database və testlər var.
 
 ## Project Structure
 
@@ -21,28 +21,36 @@ k8s/
 
 ## Prerequisites
 
-- Python 3.11+
-- Docker + Docker Compose
+* Python 3.11 və ya daha yuxarı
+* Virtual environment (venv)
+* (istəyə görə) Docker
 
-## Local Setup (without Docker)
+## Local Setup (Docker olmadan)
 
-1. Create and activate virtualenv.
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Configure environment:
-   ```bash
-   cp .env.example .env
-   ```
-4. Run migrations:
-   ```bash
-   alembic upgrade head
-   ```
-5. Start API:
-   ```bash
-   uvicorn app.main:app --reload
-   ```
+1. Virtual environment yarat və aktiv et
+2. Lazımi kitabxanaları yüklə:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. `.env` faylını yarat:
+
+```bash
+cp .env.example .env
+```
+
+4. (əgər istifadə olunursa) migration işə sal:
+
+```bash
+alembic upgrade head
+```
+
+5. Serveri başlad:
+
+```bash
+uvicorn app.main:app --reload
+```
 
 ## Run with Docker
 
@@ -50,27 +58,29 @@ k8s/
 docker-compose up --build
 ```
 
-API: `http://localhost:8000`
-Docs: `http://localhost:8000/docs`
+## API URL-lər
 
-## Run Tests
+* API: http://localhost:8000
+* Docs: http://localhost:8000/docs
+
+## Testləri işə salmaq
 
 ```bash
 pytest
 ```
 
-Tests use a separate SQLite test database (`test.db`) via dependency override.
+## Qeyd
 
-## API Endpoints
+Bu layihədə database olaraq SQLite istifadə olunur (`sqlite:///./test.db`). Bu local işləmək üçün kifayətdir.
 
-- `POST /api/auth/register` - Register user
-- `POST /api/auth/login` - Login and receive JWT
-- `POST /api/contact` - Submit contact message (email simulation in background task)
-- `GET /health` - Health check
+## API Endpoint-lər
+
+* POST /api/auth/register — istifadəçi qeydiyyatı
+* POST /api/auth/login — login və JWT token alma
+* POST /api/contact — mesaj göndərmək (email mock edilir)
+* GET /health — sistemin işlək olub-olmadığını yoxlamaq üçün
 
 ## Kubernetes Deployment
-
-Apply manifests:
 
 ```bash
 kubectl apply -f k8s/secret.yaml
@@ -80,4 +90,4 @@ kubectl apply -f k8s/app-deployment.yaml
 kubectl apply -f k8s/app-service.yaml
 ```
 
-Before applying, update image in `k8s/app-deployment.yaml` to your pushed container image.
+Qeyd: `k8s/app-deployment.yaml` faylında image hissəsini öz Docker image ilə dəyişmək lazımdır.
